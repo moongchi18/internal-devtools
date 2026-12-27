@@ -1,0 +1,13 @@
+# 기존 application.yml 설정을 상속하고 migration-test 환경에서 PPAS 17 접속 정보만 지정한다.
+# 실제 프로젝트의 DataSource 설정 방식에 맞게 수정할 것.
+spring:
+  datasource:
+    url: ${PPAS17_JDBC_URL}
+    username: ${PPAS17_DB_USERNAME}
+    password: ${PPAS17_DB_PASSWORD}
+    driver-class-name: ${PPAS17_DRIVER:org.postgresql.Driver}
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+    local-cache-scope: statement
